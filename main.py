@@ -1,0 +1,197 @@
+#this imports the time module to use the strftimeit c function
+import time
+
+from JarvisMemory import JarvisMemory
+
+#variables 
+seconds = 5
+
+
+#function to display the menu options
+def display_menu():
+    print("Please choose an option:")
+    print("1. Say Hello")
+    print("2. Tell a Joke")
+    print("3. Tell the time & date")
+    print("4. Change Name")
+    print("5. Exit")
+
+#function to say hello to the user
+def say_hello():
+    print(f"Hello, {name}! How can I assist you today?")
+
+#function to tell a joke to the user
+def tell_joke():
+    print("Why don't scientists trust atoms? Because they make up everything!")
+
+#function to tell the time and date
+def tell_time_date():
+    #get the current time and date
+    #output: Date: 11/24/2026 Time: 1:33 PM 
+    print(time.strftime("Date: %m/%d/%Y Time: %I:%M %p"))
+
+#function to exit the program
+def exit_program():
+    print(f"Goodbye, {name}! Have a great day!")
+
+#function to get the user's name from the JarvisMemory class
+def get_user_name():
+    #loads the user's name from the file if it exists
+    loaded_name = JarvisMemory().load_name()
+
+    #check if the loaded name is not None and is valid, if it is not None, greet the user by name
+    if loaded_name is not None and is_valid_name(loaded_name):
+        name = loaded_name
+        print(f"Welcome back, {name}!")
+        print("How can i assist you today?")
+    else:
+        #Asking for the user's name and greeting them
+        name = input("Please enter your Name: ").strip()
+
+        #loops through the input until the user enters a valid response
+        while name == "" or not is_valid_name(name):
+            name = input("Please enter your Name: ").strip()
+
+        #create an instance of the JarvisMemory class
+        memory = JarvisMemory()
+
+        #call the save name method to save the user's name to a file
+        memory.save_name(name)
+
+        #Javis introduces itself 
+        print("Hello! I am Jarvis, your personal assistant.")
+
+        #Jarvis greets the user by name
+        print(f"Nice to meet you, {name}!")
+
+    return name
+
+#function to change the user's name
+def change_user_name():
+    #find then name
+    loaded_name = JarvisMemory().load_name()
+
+    #check if the loaded name is not None, if it is not None, greet the user by name
+    if loaded_name is not None:
+        name = loaded_name
+        print(f"Your current name is {name}.")
+
+        #ask if they want to change their name
+        change_name = input("Would you like to change your name? (yes/no): ").strip().lower()
+
+        #loops to ensure the user enters a valid response
+        while change_name not in ["yes", "sure", "yeah", "why not", "no", "nah", "im good", "nope", "not now", "cancel"]:
+            change_name = input("Please enter 'yes' or 'no': ").strip().lower()
+
+        if change_name in ["yes", "sure", "yeah", "why not"]:
+            #ask for the new name
+            new_name = input("Please enter your new name: ").strip()
+
+            #loops through the input until the user enters a valid response
+            while new_name == "" or new_name.lower() == name.lower() or not is_valid_name(new_name):
+                print("Invalid input. Please enter a different name.")
+                new_name = input("Please enter your new name: ").strip()
+
+            #if the new name is valid, save it to the file and greet the user by their new name
+            if new_name.lower() == "cancel":
+                print("Name change cancelled.")
+                return name
+            
+            #create an instance of the JarvisMemory class
+            memory = JarvisMemory()
+
+            #call the save name method to save the user's new name to a file
+            memory.save_name(new_name)
+
+            #Javis introduces itself 
+            print("Hello! I am Jarvis, your personal assistant.")
+
+            #change the name variable to the new name
+            name = new_name
+
+            #Jarvis greets the user by name
+            print(f"Nice to meet you, {name}!")
+        else:
+            print(f"Okay, I will keep your name as {name}.")
+
+    return name
+
+#function to check if the user's name is valid
+def is_valid_name(new_name):
+    return new_name.replace(" ", "").isalpha()
+
+#function to get the user's feeling
+def get_user_feeling():
+    #asking for the user's feeling
+    feeling = input("How are you feeling today? ")
+
+    #make the response lowercase and strip any whitespace
+    feeling = feeling.lower().strip()
+
+    #loops through the input until the user enters a valid response
+    while feeling == "":
+        feeling = input("Please enter how you are feeling today: ")
+        feeling = feeling.lower().strip()
+
+    #list of good feeling words
+    good_feelings = ["good", "great", "happy", "fantastic", "awesome", "amazing"]
+
+    #list of bad feeling words
+    bad_feelings = ["bad", "sad", "not good", "unhappy", "terrible", "awful"]
+    #Jarvis responds to the user's feeling
+    if(feeling in good_feelings):
+        print("Glad to hear that!")
+    elif(feeling in bad_feelings):
+        print("I'm sorry to hear that. I hope things get better for you soon.")
+    else:
+        print("I hope your day gets better!")
+
+def main_menu():
+    #gobal variable to hold the user's name
+    global name
+    #hold the user's choice in a variable
+    choice = ""
+    
+    hello_choices = ["1", "say hello", "hello"]
+    joke_choices = ["2", "tell a joke", "joke"]
+    time_date_choices = ["3", "tell the time", "time", "give me the time", "what time is it", "what is the time", "what's the time", "what's the date", "what is the date", "give me the date", "date"]
+    change_name_choices = ["4", "change name", "name"]
+    exit_choices = ["5", "exit", "quit", "bye", "later", "goodbye"]
+    
+    while choice not in exit_choices:
+        #Javis asks the user what they would like it to do
+        display_menu()
+    
+        #choice variable to store the user's input 
+        choice = input("What would you like me to do? ")
+    
+        #choice is stripped of whitespace and converted to lowercase for comparison
+        choice = choice.strip().lower()
+    
+        if choice in hello_choices:
+            say_hello()
+    
+        elif choice in joke_choices:
+            tell_joke()
+    
+        elif choice in time_date_choices:
+            tell_time_date()
+    
+        elif choice in change_name_choices:
+            name = change_user_name()
+    
+        elif choice in exit_choices:
+            exit_program()
+        else:
+            time.sleep(seconds)
+            print("Are you still there? I didn't understand your choice. Please try again.")
+   
+
+#main function to run the program
+name = get_user_name()
+get_user_feeling()
+main_menu()
+
+
+       
+        
