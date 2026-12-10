@@ -3,10 +3,6 @@ import time
 
 from JarvisMemory import JarvisMemory
 
-#variables 
-seconds = 5
-
-
 #function to display the menu options
 def display_menu():
     print("Please choose an option:")
@@ -171,6 +167,7 @@ def get_user_feeling():
 def main_menu():
     #gobal variable to hold the user's name
     global name
+
     #hold the user's choice in a variable
     choice = ""
     
@@ -188,7 +185,12 @@ def main_menu():
         choice = input("What would you like me to do? ")
     
         #choice is stripped of whitespace and converted to lowercase for comparison
-        choice = choice.strip().lower()
+        choice = remove_extra_spaces(choice).lower()
+
+        if choice == "":
+            print("Please enter a valid choice." + "\n")
+            continue
+            
     
         if choice in hello_choices:
             say_hello()
@@ -205,8 +207,7 @@ def main_menu():
         elif choice in exit_choices:
             exit_program()
         else:
-            time.sleep(seconds)
-            print("Are you still there? I didn't understand your choice. Please try again.")
+            print("I didn't understand your choice. Please try again. Please enter numbers 1-5")
    
 
 #main function to run the program
