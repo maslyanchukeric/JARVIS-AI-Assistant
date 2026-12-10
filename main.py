@@ -48,9 +48,15 @@ def get_user_name():
         #Asking for the user's name and greeting them
         name = input("Please enter your Name: ").strip()
 
+        #removes any extra spaces in the name 
+        name = remove_extra_spaces(name)  
+
         #loops through the input until the user enters a valid response
         while name == "" or not is_valid_name(name):
             name = input("Please enter your Name: ").strip()
+
+            # removes any extra spaces in the name
+            name = remove_extra_spaces(name)
 
         #create an instance of the JarvisMemory class
         memory = JarvisMemory()
@@ -87,10 +93,20 @@ def change_user_name():
             #ask for the new name
             new_name = input("Please enter your new name: ").strip()
 
+            #removes any extra spaces in the name
+            new_name = remove_extra_spaces(new_name) 
+
             #loops through the input until the user enters a valid response
             while new_name == "" or new_name.lower() == name.lower() or not is_valid_name(new_name):
+
+                #error message if the new name is invalid
                 print("Invalid input. Please enter a different name.")
+
+                #ask for the new name
                 new_name = input("Please enter your new name: ").strip()
+
+                #calls the function to remove exrta spaces
+                new_name = remove_extra_spaces(new_name)
 
             #if the new name is valid, save it to the file and greet the user by their new name
             if new_name.lower() == "cancel":
@@ -116,9 +132,15 @@ def change_user_name():
 
     return name
 
+#function that removes extra spaces from the user's name
+def remove_extra_spaces(name):
+     # removes any extra spaces in the name
+    name = " ".join(name.split())  
+    return name
+
 #function to check if the user's name is valid
 def is_valid_name(new_name):
-    return new_name.replace(" ", "").isalpha()
+    return new_name.strip().replace(" ", "").isalpha()
 
 #function to get the user's feeling
 def get_user_feeling():
