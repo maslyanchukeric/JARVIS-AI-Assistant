@@ -2,3 +2,4 @@
 .env
 __pycache__/
 jarvis_memory.txt
+jarvis_mood.txt

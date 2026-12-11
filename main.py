@@ -140,6 +140,14 @@ def is_valid_name(new_name):
 
 #function to get the user's feeling
 def get_user_feeling():
+
+    #load the user's mood from the file if it exists
+    loaded_mood = JarvisMemory().load_mood()
+
+    #check if the loaded mood is not None and is valid, if it is not None, greet the user by mood
+    if loaded_mood is not None:
+        print(f"Welcome back! I remember you were feeling {loaded_mood} last time we spoke.")
+
     #asking for the user's feeling
     feeling = input("How are you feeling today? ")
 
@@ -163,6 +171,11 @@ def get_user_feeling():
         print("I'm sorry to hear that. I hope things get better for you soon.")
     else:
         print("I hope your day gets better!")
+
+    #save the user's mood to a file using the JarvisMemory class
+    memory = JarvisMemory()
+    memory.save_mood(feeling)
+
 
 def main_menu():
     #gobal variable to hold the user's name
