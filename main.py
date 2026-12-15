@@ -10,7 +10,8 @@ def display_menu():
     print("2. Tell a Joke")
     print("3. Tell the time & date")
     print("4. Change Name")
-    print("5. Exit")
+    print("5. Jarvis Introduction")
+    print("6. Exit")
 
 #function to say hello to the user
 def say_hello():
@@ -29,6 +30,10 @@ def tell_time_date():
 #function to exit the program
 def exit_program():
     print(f"Goodbye, {name}! Have a great day!")
+
+#function to introduce Jarvis to the user
+def jarvis_intro():
+    print("Hello! I am Jarvis, your personal assistant. I can help you with various tasks such as telling jokes, providing the current time and date, and more. How can I assist you today?")
 
 #function to get the user's name from the JarvisMemory class
 def get_user_name():
@@ -145,7 +150,7 @@ def get_user_feeling():
     loaded_mood = JarvisMemory().load_mood()
 
     #check if the loaded mood is not None and is valid, if it is not None, greet the user by mood
-    if loaded_mood is not None:
+    if loaded_mood is not None and loaded_mood != "":
         print(f"Welcome back! I remember you were feeling {loaded_mood} last time we spoke.")
 
     #asking for the user's feeling
@@ -185,10 +190,11 @@ def main_menu():
     choice = ""
     
     hello_choices = ["1", "say hello", "hello"]
-    joke_choices = ["2", "tell a joke", "joke"]
+    joke_choices = ["2", "tell a joke", "joke", "can you tell me a joke", ]
     time_date_choices = ["3", "tell the time", "time", "give me the time", "what time is it", "what is the time", "what's the time", "what's the date", "what is the date", "give me the date", "date"]
     change_name_choices = ["4", "change name", "name"]
-    exit_choices = ["5", "exit", "quit", "bye", "later", "goodbye"]
+    intro_choices = ["5", "introduce", "who are you", "introduce yourself", "what is your name", "make yourself known",]
+    exit_choices = ["6", "exit", "quit", "bye", "later", "goodbye"]
     
     while choice not in exit_choices:
         #Javis asks the user what they would like it to do
@@ -205,22 +211,26 @@ def main_menu():
             continue
             
     
-        if choice in hello_choices:
+        if choice in hello_choices or "hello" in choice:
             say_hello()
     
-        elif choice in joke_choices:
+        elif choice in joke_choices or "joke" in choice:
             tell_joke()
     
-        elif choice in time_date_choices:
+        elif choice in time_date_choices or "time" in choice or "date" in choice:
             tell_time_date()
     
-        elif choice in change_name_choices:
+        elif choice in change_name_choices or ("name" in choice and "change" in choice):
             name = change_user_name()
+
+        elif choice in intro_choices or "introduce" in choice or "who are you" in choice or "introduce yourself" in choice or "what is your name" in choice or "make yourself known" in choice:
+            jarvis_intro()
     
-        elif choice in exit_choices:
+        elif choice in exit_choices or "exit" in choice or "quit" in choice or "bye" in choice or "later" in choice or "goodbye" in choice:
             exit_program()
+            break
         else:
-            print("I didn't understand your choice. Please try again. Please enter numbers 1-5")
+            print("I didn't understand your choice. Please try again. Please enter numbers 1-6")
    
 
 #main function to run the program
