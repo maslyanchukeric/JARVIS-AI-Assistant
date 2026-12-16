@@ -17,9 +17,15 @@ def display_menu():
 def say_hello():
     print(f"Hello, {name}! How can I assist you today?")
 
+    #print space
+    print()
+
 #function to tell a joke to the user
 def tell_joke():
     print("Why don't scientists trust atoms? Because they make up everything!")
+
+     #print space
+    print()
 
 #function to tell the time and date
 def tell_time_date():
@@ -27,13 +33,22 @@ def tell_time_date():
     #output: Date: 11/24/2026 Time: 1:33 PM 
     print(time.strftime("Date: %m/%d/%Y Time: %I:%M %p"))
 
+    #print space
+    print()
+
 #function to exit the program
 def exit_program():
     print(f"Goodbye, {name}! Have a great day!")
 
+    #print space
+    print()
+
 #function to introduce Jarvis to the user
 def jarvis_intro():
     print("Hello! I am Jarvis, your personal assistant. I can help you with various tasks such as telling jokes, providing the current time and date, and more. How can I assist you today?")
+
+    #print space
+    print()
 
 #function to get the user's name from the JarvisMemory class
 def get_user_name():
@@ -72,6 +87,9 @@ def get_user_name():
         print(f"Nice to meet you, {name}!")
 
     return name
+
+    #print space
+    print()
 
 #function to change the user's name
 def change_user_name():
@@ -131,7 +149,12 @@ def change_user_name():
         else:
             print(f"Okay, I will keep your name as {name}.")
 
+     #print space
+    print()
+    
     return name
+
+    
 
 #function that removes extra spaces from the user's name
 def remove_extra_spaces(name):
@@ -153,8 +176,14 @@ def get_user_feeling():
     if loaded_mood is not None and loaded_mood != "":
         print(f"Welcome back! I remember you were feeling {loaded_mood} last time we spoke.")
 
+        #print space
+        print()
+
     #asking for the user's feeling
     feeling = input("How are you feeling today? ")
+
+    #print space
+    print()
 
     #make the response lowercase and strip any whitespace
     feeling = feeling.lower().strip()
@@ -169,13 +198,36 @@ def get_user_feeling():
 
     #list of bad feeling words
     bad_feelings = ["bad", "sad", "not good", "unhappy", "terrible", "awful"]
+
     #Jarvis responds to the user's feeling
-    if(feeling in good_feelings):
+    if "not bad" in feeling:
         print("Glad to hear that!")
-    elif(feeling in bad_feelings):
+
+        #print space
+        print()
+
+    elif "not" in feeling and "good" in feeling:
         print("I'm sorry to hear that. I hope things get better for you soon.")
+
+        #print space
+        print()
+
+    elif feeling in bad_feelings or "bad" in feeling or "sad" in feeling or "not good" in feeling or "unhappy" in feeling or "terrible" in feeling or "awful" in feeling:
+        print("I'm sorry to hear that. I hope things get better for you soon.")
+
+        #print space
+        print()
+    elif feeling in good_feelings or "good" in feeling or "great" in feeling or "happy" in feeling or "fantastic" in feeling or "awesome" in feeling or "amazing" in feeling:
+        print("Glad to hear that!")
+
+        #print space
+        print()
+		
     else:
         print("I hope your day gets better!")
+
+        #print space
+        print()
 
     #save the user's mood to a file using the JarvisMemory class
     memory = JarvisMemory()
@@ -193,12 +245,15 @@ def main_menu():
     joke_choices = ["2", "tell a joke", "joke", "can you tell me a joke", ]
     time_date_choices = ["3", "tell the time", "time", "give me the time", "what time is it", "what is the time", "what's the time", "what's the date", "what is the date", "give me the date", "date"]
     change_name_choices = ["4", "change name", "name"]
-    intro_choices = ["5", "introduce", "who are you", "introduce yourself", "what is your name", "make yourself known",]
+    intro_choices = ["5", "introduction","introduce", "who are you", "introduce yourself", "what is your name", "make yourself known",]
     exit_choices = ["6", "exit", "quit", "bye", "later", "goodbye"]
     
     while choice not in exit_choices:
         #Javis asks the user what they would like it to do
         display_menu()
+
+         #print space
+        print()
     
         #choice variable to store the user's input 
         choice = input("What would you like me to do? ")
@@ -231,7 +286,9 @@ def main_menu():
             break
         else:
             print("I didn't understand your choice. Please try again. Please enter numbers 1-6")
-   
+
+    #print space
+    print()
 
 #main function to run the program
 name = get_user_name()
