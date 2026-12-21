@@ -1,4 +1,5 @@
 #this imports the time module to use the strftimeit c function
+import random
 import time
 
 from JarvisMemory import JarvisMemory
@@ -22,7 +23,14 @@ def say_hello():
 
 #function to tell a joke to the user
 def tell_joke():
-    print("Why don't scientists trust atoms? Because they make up everything!")
+
+    #list of jokes
+    jokes = ["Why don't scientists trust atoms? Because they make up everything!",
+             "Why did the scarecrow win an award? Because he was outstanding in his field!",
+             "Why did the bicycle fall over? Because it was two-tired!"]
+
+    #print a random joke from the list
+    print(random.choice(jokes))    
 
      #print space
     print()
