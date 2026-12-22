@@ -16,7 +16,10 @@ def display_menu():
 
 #function to say hello to the user
 def say_hello():
-    print(f"Hello, {name}! How can I assist you today?")
+    greetings = [f"Hello, {name}! How can I assist you today?", f"Hi there, {name}! What can I do for you?", f"Hey, {name}! How's it going?"]
+
+    #print a random greeting from the list
+    print(random.choice(greetings))
 
     #print space
     print()
