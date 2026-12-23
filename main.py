@@ -12,7 +12,8 @@ def display_menu():
     print("3. Tell the time & date")
     print("4. Change Name")
     print("5. Jarvis Introduction")
-    print("6. Exit")
+    print("6. Calculator")
+    print("7. Exit")
 
 #function to say hello to the user
 def say_hello():
@@ -244,6 +245,67 @@ def get_user_feeling():
     memory = JarvisMemory()
     memory.save_mood(feeling)
 
+#function so that javis can run basic calculations
+def basic_calculator():
+
+    try:
+        #ask user for a number
+            num1 = float(input("Enter a number: "))
+
+            #space
+            print()
+
+            #ask user what math operation they would like to perform
+            operation = input("Enter an operation (+, -, *, /, %): ")
+
+            #space
+            print()
+        
+            #ask user for another number
+            num2 = float(input("Enter another number: "))
+
+            #space
+            print()
+
+    except ValueError:
+        print("Please enter a number")
+        return
+        
+     #check if the operation is valid
+    while operation not in ["+", "-", "*", "/" , "%"]:
+        print("Invalid operation. Please try again.")
+        operation = input("Enter an operation (+, -, *, /, %): ")
+
+        #space
+        print()
+                     
+    #do the operation 
+    if operation == "+":
+        result = num1 + num2
+        
+    elif operation == "-":
+        result = num1 - num2
+        
+    elif operation == "*":
+        result = num1 * num2
+        
+    elif (operation == "/" or operation == "%") and num2 == 0:
+        print("Cant divide by zero")
+        return
+        
+    elif operation == "/":
+        result = num1 / num2
+
+    elif operation == "%":
+        result = num1 % num2
+    else:
+        print("Invalid operation. Please try again.")
+        
+    print(f"The result of {num1} {operation} {num2} is: {result}")
+
+    #space
+    print()
+
 
 def main_menu():
     #gobal variable to hold the user's name
@@ -256,8 +318,9 @@ def main_menu():
     joke_choices = ["2", "tell a joke", "joke", "can you tell me a joke", ]
     time_date_choices = ["3", "tell the time", "time", "give me the time", "what time is it", "what is the time", "what's the time", "what's the date", "what is the date", "give me the date", "date"]
     change_name_choices = ["4", "change name", "name"]
-    intro_choices = ["5", "introduction","introduce", "who are you", "introduce yourself", "what is your name", "make yourself known",]
-    exit_choices = ["6", "exit", "quit", "bye", "later", "goodbye"]
+    intro_choices = ["5", "introduction","introduce", "who are you", "introduce yourself", "what is your name", "make yourself known"]
+    calculator_choices = ["6", "add", "subtract", "multiply", "divide", "remainder", "calculator"]
+    exit_choices = ["7", "exit", "quit", "bye", "later", "goodbye"]
     
     while choice not in exit_choices:
         #Javis asks the user what they would like it to do
@@ -291,16 +354,19 @@ def main_menu():
 
         elif choice in intro_choices or "introduce" in choice or "who are you" in choice or "introduce yourself" in choice or "what is your name" in choice or "make yourself known" in choice:
             jarvis_intro()
+
+        elif choice in calculator_choices:
+            basic_calculator()
     
         elif choice in exit_choices or "exit" in choice or "quit" in choice or "bye" in choice or "later" in choice or "goodbye" in choice:
             exit_program()
             break
         else:
-            print("I didn't understand your choice. Please try again. Please enter numbers 1-6")
+            print("I didn't understand your choice. Please try again. Please enter numbers 1-7")
 
     #print space
     print()
-
+        
 #main function to run the program
 name = get_user_name()
 get_user_feeling()
